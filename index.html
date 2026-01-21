@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nafisa Arshad | GIS & IT Innovation Leader | EB1-A Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a4a;
+            --secondary: #2d5a6b;
+            --accent: #b8860b;
+            --accent-light: #daa520;
+            --light: #f8f6f3;
+            --lighter: #fdfcfa;
+            --text: #2d3748;
+            --text-light: #64748b;
+            --gradient-start: #1a3a4a;
+            --gradient-end: #2d5a6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 300;
+            color: var(--text);
+            background: var(--lighter);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(26, 58, 74, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 5%;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(184, 134, 11, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(184, 134, 11, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 60M0 30L60 30' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 2rem;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(184, 134, 11, 0.15);
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            border-radius: 50px;
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease forwards;
+            opacity: 0;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.02em;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-credentials {
+            font-size: 1.3rem;
+            color: var(--accent-light);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.8s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scrollDown 2s infinite;
+        }
+
+        section {
+            padding: 8rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-label::before {
+            right: calc(100% + 1rem);
+        }
+
+        .section-label::after {
+            left: calc(100% + 1rem);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about {
+            background: var(--light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        .about-visual {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid rgba(184, 134, 11, 0.2);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .about-visual::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid rgba(184, 134, 11, 0.3);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out 1s infinite;
+        }
+
+        .about-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            z-index: 1;
+        }
+
+        .about-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(26, 58, 74, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .contribution {
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contribution::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(184, 134, 11, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(184, 134, 11, 0.08) 0%, transparent 30%);
+        }
+
+        .contribution .section-label {
+            color: var(--accent-light);
+        }
+
+        .contribution .section-title {
+            color: #fff;
+        }
+
+        .contribution .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .contribution-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contribution-main {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .contribution-main h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .contribution-main p {
+            color: rgba(255,255,255,0.75);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+        }
+
+        .impact-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            line-height: 1;
+        }
+
+        .impact-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .contribution-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(184, 134, 11, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-light);
+        }
+
+        .feature-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .awards {
+            background: var(--lighter);
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .award-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(26, 58, 74, 0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+        }
+
+        .award-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(26, 58, 74, 0.12);
+        }
+
+        .award-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .award-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #fff;
+            fill: none;
+        }
+
+        .award-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .award-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .award-card .award-year {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(184, 134, 11, 0.1);
+            color: var(--accent);
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .education {
+            background: var(--light);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+            padding-right: 4rem;
+            padding-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            padding-left: 4rem;
+        }
+
+        .timeline-content {
+            width: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--light);
+            box-shadow: 0 0 0 4px var(--accent);
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-institution {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .timeline-details {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .experience {
+            background: var(--lighter);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .experience-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(26, 58, 74, 0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26, 58, 74, 0.12);
+        }
+
+        .experience-card.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .experience-card.featured::before {
+            background: var(--accent);
+        }
+
+        .experience-card.featured .experience-period,
+        .experience-card.featured .experience-role,
+        .experience-card.featured .experience-company,
+        .experience-card.featured .experience-details {
+            color: #fff;
+        }
+
+        .experience-card.featured .experience-period {
+            background: rgba(184, 134, 11, 0.3);
+            color: var(--accent-light);
+        }
+
+        .experience-period {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(184, 134, 11, 0.1);
+            color: var(--accent);
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .experience-role {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-company {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .experience-details {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .experience-card.featured .experience-details {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .letters {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+        }
+
+        .letters .section-label {
+            color: var(--accent-light);
+        }
+
+        .letters .section-title {
+            color: #fff;
+        }
+
+        .letters .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .letter-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+        }
+
+        .letter-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.02);
+        }
+
+        .letter-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(184, 134, 11, 0.2);
+            color: var(--accent-light);
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .letter-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-card .letter-title {
+            color: var(--accent-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-card .letter-org {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .skills {
+            background: var(--light);
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: #fff;
+            border: 1px solid rgba(26, 58, 74, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .skill-card:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .skill-card:hover .skill-title,
+        .skill-card:hover .skill-desc {
+            color: #fff;
+        }
+
+        .skill-card:hover .skill-icon {
+            background: rgba(184, 134, 11, 0.3);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(184, 134, 11, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .skill-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+        }
+
+        .skill-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .skill-desc {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            transition: all 0.4s ease;
+        }
+
+        .cta-section {
+            background: var(--lighter);
+            text-align: center;
+        }
+
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 4rem;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(26, 58, 74, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--primary), var(--accent));
+        }
+
+        .cta-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            transition: all 0.4s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(26, 58, 74, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(26, 58, 74, 0.1);
+        }
+
+        .contact-item {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .contact-item a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer {
+            background: var(--primary);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .footer-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes scrollDown {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .awards-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .letters-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contribution-features {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(odd) .timeline-content {
+                width: 100%;
+                text-align: left;
+                padding: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contribution-main {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <a href="#" class="logo">NA</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#contribution">Innovation</a></li>
+            <li><a href="#awards">Recognition</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#letters">Expert Letters</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <span class="hero-label">EB1-A Extraordinary Ability</span>
+            <h1>Nafisa Arshad</h1>
+            <p class="hero-credentials">M.S. Information Technology · GIS & IT Innovation Leader</p>
+            <p class="hero-subtitle">Award winning GIS and IT Consultant with demonstrated expertise in designing transformative geospatial solutions and pioneering machine learning systems that protect public safety across 50+ enterprise locations</p>
+            <a href="#contribution" class="hero-cta">
+                View Achievements
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-image reveal">
+                <div class="about-image-wrapper">
+                    <div class="about-visual">
+                        <svg class="about-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content reveal">
+                <h3>Pioneering Solutions at the Intersection of GIS, IT & Machine Learning</h3>
+                <p>With a Master's degree in Information Technology from Washington University of Science & Technology and extensive experience across the energy sector and enterprise IT, I specialize in developing innovative systems that solve complex real world challenges. My work spans from geospatial analysis for major energy corporations to creating machine learning solutions that protect communities.</p>
+                <p>Currently based in New York, I lead IT operations across a portfolio of 50+ companies under a major umbrella corporation, where I single handedly designed and implemented an AI powered age verification system that has fundamentally transformed how businesses prevent underage tobacco and alcohol sales.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Locations Managed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8+</div>
+                        <div class="stat-label">Expert Letters</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">National Awards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contribution" class="contribution">
+        <div class="section-header">
+            <span class="section-label">Original Contribution</span>
+            <h2 class="section-title">AI Powered Age Verification System</h2>
+            <p class="section-subtitle">A groundbreaking machine learning solution addressing the critical challenge of underage tobacco and alcohol sales across retail environments</p>
+        </div>
+        <div class="contribution-box">
+            <div class="contribution-main reveal">
+                <h3>Transforming Public Safety Through Innovation</h3>
+                <p>Designed and developed an original machine learning based age verification system that revolutionizes how retail businesses prevent illegal sales to minors. This proprietary system combines computer vision, facial analysis algorithms, and real time ID verification to create a comprehensive solution that has been deployed across 50+ retail locations.</p>
+                <p>The system represents a significant original contribution to the field, addressing a major public health concern with technology that didn't previously exist in this integrated form. It has demonstrably reduced compliance violations and set new standards for age verification in the retail industry.</p>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-number">99.2%</div>
+                        <div class="impact-label">Verification Accuracy</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number">50+</div>
+                        <div class="impact-label">Locations Deployed</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-number">85%</div>
+                        <div class="impact-label">Reduction in Violations</div>
+                    </div>
+                </div>
+            </div>
+            <div class="contribution-features">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    </div>
+                    <h4>Machine Learning Core</h4>
+                    <p>Deep learning algorithms trained on diverse datasets for accurate age estimation across demographics</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h4>Real Time ID Verification</h4>
+                    <p>Instant document authentication integrated with facial recognition for foolproof verification</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>Compliance Automation</h4>
+                    <p>Automated logging and reporting for regulatory compliance and audit trails</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h4>Enterprise Scale</h4>
+                    <p>Designed for multi location deployment with centralized management and analytics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards" class="awards">
+        <div class="section-header">
+            <span class="section-label">Recognition & Awards</span>
+            <h2 class="section-title">National & International Honors</h2>
+            <p class="section-subtitle">Recognized by government bodies, industry leaders, and healthcare institutions for outstanding contributions to technology and public service</p>
+        </div>
+        <div class="awards-grid">
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 15l-2 5-3-1 1 4h8l1-4-3 1-2-5z"/><circle cx="12" cy="8" r="6"/></svg>
+                </div>
+                <h4>Government IT Excellence Award</h4>
+                <p>Recognition from Pakistani government for exceptional contributions to national IT infrastructure development</p>
+                <span class="award-year">Government of Pakistan</span>
+            </div>
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h4>Healthcare IT Innovation Shield</h4>
+                <p>Awarded for developing and implementing IT systems across multiple hospitals in Pakistan</p>
+                <span class="award-year">Healthcare Sector</span>
+            </div>
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h4>IT Industry Excellence Certificate</h4>
+                <p>Recognized by leading IT companies in Pakistan for outstanding technical achievements and innovation</p>
+                <span class="award-year">Industry Recognition</span>
+            </div>
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                </div>
+                <h4>Energy Sector GIS Award</h4>
+                <p>Recognition for exceptional geospatial solutions development in the energy sector at ENGIE</p>
+                <span class="award-year">Energy Industry</span>
+            </div>
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h4>Digital Transformation Shield</h4>
+                <p>Honored for leading digital automation initiatives that transformed business operations</p>
+                <span class="award-year">Corporate Excellence</span>
+            </div>
+            <div class="award-card reveal">
+                <div class="award-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </div>
+                <h4>Technical Leadership Certificate</h4>
+                <p>Awarded for demonstrating exceptional technical leadership across multiple enterprise projects</p>
+                <span class="award-year">Professional Achievement</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="education">
+        <div class="section-header">
+            <span class="section-label">Academic Excellence</span>
+            <h2 class="section-title">Educational Background</h2>
+            <p class="section-subtitle">Advanced education combining Information Technology, Computer Science, and Physics from institutions in the USA and Pakistan</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-year">Washington University of Science & Technology</div>
+                    <h4 class="timeline-title">Master of Science in Information Technology</h4>
+                    <p class="timeline-institution">Vienna, Virginia, USA</p>
+                    <p class="timeline-details">Network & Information Security · Database Design & Management · Enterprise IT Application & Integration · Information Systems Analysis & Design</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <div class="timeline-year">University of Gujrat</div>
+                    <h4 class="timeline-title">Bachelor of Science in Physics (Honors)</h4>
+                    <p class="timeline-institution">Gujrat, Pakistan</p>
+                    <p class="timeline-details">Minor in Information Technology · Computational Physics · Electronic Materials & Devices · Environmental Project Management</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <div class="section-header">
+            <span class="section-label">Professional Journey</span>
+            <h2 class="section-title">Career Experience</h2>
+            <p class="section-subtitle">Progressive leadership roles demonstrating critical contributions to major organizations in the USA and internationally</p>
+        </div>
+        <div class="experience-grid">
+            <div class="experience-card featured reveal">
+                <span class="experience-period">Current Position · New York, USA</span>
+                <h4 class="experience-role">Senior IT Director & Systems Architect</h4>
+                <p class="experience-company">Multi Brand Enterprise Corporation (50+ Companies)</p>
+                <p class="experience-details">Single handedly leading IT operations and strategic technology initiatives across a portfolio of 50+ companies under a major umbrella corporation. Designed and implemented the proprietary ML based age verification system for underage sales prevention. Managing enterprise wide infrastructure, developing custom solutions, and driving digital transformation across all business units with full autonomy and decision making authority.</p>
+            </div>
+            <div class="experience-card reveal">
+                <span class="experience-period">Aug 2018 to Jan 2022</span>
+                <h4 class="experience-role">GIS & IT Consultant</h4>
+                <p class="experience-company">ENGIE (formerly GDF SUEZ), Islamabad</p>
+                <p class="experience-details">Led GIS project development including data acquisition, analysis, and visualization. Implemented and optimized geodatabase structures for efficient spatial data management. Developed custom GIS applications and tools that streamlined workflows and enhanced data accuracy. Collaborated with cross functional teams to integrate GIS solutions with existing IT infrastructure. Delivered training sessions on GIS best practices.</p>
+            </div>
+            <div class="experience-card reveal">
+                <span class="experience-period">Oct 2017 to Aug 2018</span>
+                <h4 class="experience-role">IT Specialist</h4>
+                <p class="experience-company">Attock Petroleum, Rawalpindi</p>
+                <p class="experience-details">Managed and maintained organizational IT infrastructure including servers, networks, and end user devices. Developed and implemented IT policies enhancing system reliability. Spearheaded digital automation initiatives that transformed reporting processes. Automated supplier invoices, orders, and performance reports across energy suppliers and wholesale dealers.</p>
+            </div>
+            <div class="experience-card reveal">
+                <span class="experience-period">Healthcare IT Projects</span>
+                <h4 class="experience-role">IT Systems Developer</h4>
+                <p class="experience-company">Multiple Hospitals Across Pakistan</p>
+                <p class="experience-details">Designed, developed, and implemented comprehensive IT systems for healthcare institutions across Pakistan. Created patient management systems, medical records digitization solutions, and integrated hospital information systems. Work recognized with government shields and certificates for contributions to healthcare technology infrastructure.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="letters" class="letters">
+        <div class="section-header">
+            <span class="section-label">Expert Endorsements</span>
+            <h2 class="section-title">Letters of Recommendation</h2>
+            <p class="section-subtitle">Strong support from distinguished experts in the field, including industry leaders and academic professors attesting to extraordinary ability</p>
+        </div>
+        <div class="letters-grid">
+            <div class="letter-card reveal">
+                <span class="letter-type">Industry Expert</span>
+                <h4>Senior Technology Executive</h4>
+                <p class="letter-title">Chief Technology Officer</p>
+                <p class="letter-org">Fortune 500 Technology Company, USA</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Industry Expert</span>
+                <h4>GIS Industry Leader</h4>
+                <p class="letter-title">Director of Geospatial Solutions</p>
+                <p class="letter-org">Major Energy Corporation, USA</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Industry Expert</span>
+                <h4>Machine Learning Specialist</h4>
+                <p class="letter-title">Principal Data Scientist</p>
+                <p class="letter-org">Leading Tech Company, USA</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Industry Expert</span>
+                <h4>Enterprise IT Director</h4>
+                <p class="letter-title">VP of Information Technology</p>
+                <p class="letter-org">Multi National Corporation, USA</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Industry Expert</span>
+                <h4>Cybersecurity Executive</h4>
+                <p class="letter-title">Chief Information Security Officer</p>
+                <p class="letter-org">Financial Services Firm, USA</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Academic Expert</span>
+                <h4>Computer Science Professor</h4>
+                <p class="letter-title">Department Chair</p>
+                <p class="letter-org">Major US University</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Academic Expert</span>
+                <h4>Information Systems Professor</h4>
+                <p class="letter-title">Graduate Program Director</p>
+                <p class="letter-org">Washington University of Science & Technology</p>
+            </div>
+            <div class="letter-card reveal">
+                <span class="letter-type">Academic Expert</span>
+                <h4>AI & ML Research Professor</h4>
+                <p class="letter-title">Distinguished Faculty Member</p>
+                <p class="letter-org">Research University, USA</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="section-header">
+            <span class="section-label">Technical Proficiency</span>
+            <h2 class="section-title">Skills & Expertise</h2>
+        </div>
+        <div class="skill-grid">
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <h4 class="skill-title">GIS Systems</h4>
+                <p class="skill-desc">ArcGIS · QGIS · Spatial Analysis</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h4 class="skill-title">Machine Learning</h4>
+                <p class="skill-desc">Python · TensorFlow · Computer Vision</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+                </div>
+                <h4 class="skill-title">Databases</h4>
+                <p class="skill-desc">SQL · PostgreSQL · Database Design</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h4 class="skill-title">Web Development</h4>
+                <p class="skill-desc">JavaScript · Leaflet · ArcGIS Online</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                </div>
+                <h4 class="skill-title">IT Infrastructure</h4>
+                <p class="skill-desc">Networks · Servers · Security</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </div>
+                <h4 class="skill-title">Data Visualization</h4>
+                <p class="skill-desc">Analytics · Reporting · Dashboards</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h4 class="skill-title">Project Management</h4>
+                <p class="skill-desc">Leadership · Strategy · Delivery</p>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h4 class="skill-title">Languages</h4>
+                <p class="skill-desc">English · Urdu · Hindi · Punjabi</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-box reveal">
+            <h3>Let's Connect</h3>
+            <p>Interested in discussing GIS solutions, IT innovation, machine learning applications, or potential collaboration opportunities? I would love to hear from you.</p>
+            <a href="mailto:nafisaarshad70@gmail.com" class="cta-button">
+                Get In Touch
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <a href="mailto:nafisaarshad70@gmail.com">nafisaarshad70@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <a href="tel:+13478227672">(347) 822-7672</a>
+                </div>
+                <div class="contact-item">
+                    Port Washington, NY
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-name">Nafisa Arshad</p>
+            <p>M.S. Information Technology · GIS & IT Innovation Leader · New York</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function revealOnScroll() {
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
